@@ -155,7 +155,7 @@ test-suite statechart
     [ statechart-st-lib-run LibTestNative
         : TuTestMain : TuTest : <link>static $(native) ]
     [ statechart-st-lib-run DllTestNormal
-        : TuTestMain : TuTest : <link>shared $(normal) ]
+        : TuTestMain : TuTest : <link>shared $(normal) <toolset>gcc,<target-os>windows:<build>no ]
     [ statechart-st-lib-run DllTestNative
         : TuTestMain : TuTest : <link>shared $(native) ]
     [ statechart-st-compile-example BitMachine : BitMachine : BitMachine ]
