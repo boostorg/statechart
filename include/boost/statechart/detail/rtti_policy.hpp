@@ -41,7 +41,7 @@ struct id_holder
 };
 
 template< class MostDerived >
-id_provider id_holder< MostDerived >::idProvider_;
+BOOST_SYMBOL_VISIBLE id_provider id_holder< MostDerived >::idProvider_;
 
 
 

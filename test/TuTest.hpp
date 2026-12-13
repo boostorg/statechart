@@ -37,8 +37,8 @@ namespace sc = boost::statechart;
 #  pragma warning( disable: 4275 )
 #endif
 
-struct BOOST_STATECHART_DECL EvX : sc::event< EvX > {};
-struct BOOST_STATECHART_DECL EvY : sc::event< EvY > {};
+struct BOOST_STATECHART_DECL BOOST_SYMBOL_VISIBLE EvX : sc::event< EvX > {};
+struct BOOST_STATECHART_DECL BOOST_SYMBOL_VISIBLE EvY : sc::event< EvY > {};
 
 struct Initial;
 struct BOOST_STATECHART_DECL TuTest : sc::state_machine< TuTest, Initial >
