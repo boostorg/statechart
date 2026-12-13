@@ -19,7 +19,7 @@
 
 #ifdef BOOST_HAS_THREADS
 # include <mutex>
-# include <condition>
+# include <condition_variable>
 #endif
 
 #include <list>
@@ -61,7 +61,7 @@ class fifo_worker : noncopyable
       }
 
       #ifdef BOOST_HAS_THREADS
-      std::lock_guard lock( mutex_ );
+      std::unique_lock<std::mutex> lock( mutex_ );
       #endif
 
       workQueue_.push_back( work_item() );
@@ -124,7 +124,7 @@ class fifo_worker : noncopyable
     work_item dequeue_item()
     {
       #ifdef BOOST_HAS_THREADS
-      std::lock_guard lock( mutex_ );
+      std::unique_lock<std::mutex> lock( mutex_ );
 
       if ( !waitOnEmptyQueue_ && workQueue_.empty() )
       {
@@ -172,7 +172,7 @@ class fifo_worker : noncopyable
 
     #ifdef BOOST_HAS_THREADS
     std::mutex mutex_;
-    std::condition queueNotEmpty_;
+    std::condition_variable queueNotEmpty_;
     const bool waitOnEmptyQueue_;
     #endif
 
