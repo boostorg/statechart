@@ -23,9 +23,10 @@ target_link_libraries(boost_statechart
     Boost::function
     Boost::mpl
     Boost::smart_ptr
-    Boost::thread
     Boost::type_traits
 )
+
+target_compile_features(boost_statechart INTERFACE cxx_std_11)
 
 if(BUILD_TESTING AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test/CMakeLists.txt")
 
