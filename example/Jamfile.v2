@@ -46,7 +46,7 @@ rule statechart-mt-example-build (
   exe $(name) : [ independent-obj-build $(name)
                     : $(directory) : $(cpp-sources)
                     : <threading>multi $(requirements) ]
-                /boost/thread//boost_thread ;
+                ;
 
   return $(name) ;
 }
