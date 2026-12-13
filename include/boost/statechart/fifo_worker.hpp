@@ -18,27 +18,8 @@
 #include <boost/detail/allocator_utilities.hpp>
 
 #ifdef BOOST_HAS_THREADS
-#  ifdef BOOST_MSVC
-#    pragma warning( push )
-     // "conditional expression is constant" in basic_timed_mutex.hpp
-#    pragma warning( disable: 4127 )
-     // "conversion from 'int' to 'unsigned short'" in microsec_time_clock.hpp
-#    pragma warning( disable: 4244 )
-     // "... needs to have dll-interface to be used by clients of class ..."
-#    pragma warning( disable: 4251 )
-     // "... assignment operator could not be generated"
-#    pragma warning( disable: 4512 )
-     // "Function call with parameters that may be unsafe" in
-     // condition_variable.hpp
-#    pragma warning( disable: 4996 )
-#  endif
-
-#  include <boost/thread/mutex.hpp>
-#  include <boost/thread/condition.hpp>
-
-#  ifdef BOOST_MSVC
-#    pragma warning( pop )
-#  endif
+# include <mutex>
+# include <condition>
 #endif
 
 #include <list>
@@ -80,7 +61,7 @@ class fifo_worker : noncopyable
       }
 
       #ifdef BOOST_HAS_THREADS
-      mutex::scoped_lock lock( mutex_ );
+      std::lock_guard lock( mutex_ );
       #endif
 
       workQueue_.push_back( work_item() );
@@ -143,7 +124,7 @@ class fifo_worker : noncopyable
     work_item dequeue_item()
     {
       #ifdef BOOST_HAS_THREADS
-      mutex::scoped_lock lock( mutex_ );
+      std::lock_guard lock( mutex_ );
 
       if ( !waitOnEmptyQueue_ && workQueue_.empty() )
       {
@@ -190,8 +171,8 @@ class fifo_worker : noncopyable
     work_queue_type workQueue_;
 
     #ifdef BOOST_HAS_THREADS
-    mutex mutex_;
-    condition queueNotEmpty_;
+    std::mutex mutex_;
+    std::condition queueNotEmpty_;
     const bool waitOnEmptyQueue_;
     #endif
 
