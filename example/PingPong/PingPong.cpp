@@ -41,7 +41,7 @@
 #include <boost/bind.hpp>
 
 #ifdef BOOST_HAS_THREADS
-#  include <boost/thread/thread.hpp>
+#  include <thread>
 #endif
 
 #include <iostream>
@@ -148,7 +148,7 @@ int main()
 
         #ifdef USE_TWO_THREADS
         #ifdef BOOST_HAS_THREADS
-        boost::thread otherThread(
+        std::thread otherThread(
           boost::bind( &MyScheduler::operator(), &scheduler2, 0 ) );
         scheduler1();
         otherThread.join();
